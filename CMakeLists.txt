@@ -17,7 +17,6 @@ if (MelatoninInspector_IS_TOP_LEVEL)
             GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
             GIT_TAG 7.0.12
             GIT_PROGRESS TRUE
-            GIT_SHALLOW TRUE
         )
     else ()
 
@@ -25,7 +24,6 @@ if (MelatoninInspector_IS_TOP_LEVEL)
             GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
             GIT_TAG develop
             GIT_PROGRESS TRUE
-            GIT_SHALLOW TRUE
         )
     endif ()
 
