@@ -45,6 +45,30 @@ if (MelatoninInspector_IS_TOP_LEVEL)
     # macOS curl / ssl / httplib config
     target_compile_definitions("mcp-e2e-tests" PUBLIC CPPHTTPLIB_OPENSSL_SUPPORT=0)
 
+    # CTest integration
+    enable_testing()
+
+    set(MCP_APP_PATH "$<TARGET_FILE_DIR:mcp-test-app>/../../../mcp-test-app.app/Contents/MacOS/mcp-test-app")
+    set(MCP_TESTS_PATH "$<TARGET_FILE:mcp-e2e-tests>")
+
+    # Fixture: start the test app in the background
+    add_test(NAME mcp_test_app_start
+        COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_mcp_app.sh" "${MCP_APP_PATH}" start)
+    set_tests_properties(mcp_test_app_start PROPERTIES
+        FIXTURES_SETUP mcp_app_fixture)
+
+    # Fixture: kill the test app after tests
+    add_test(NAME mcp_test_app_stop
+        COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/tests/run_mcp_app.sh" "${MCP_APP_PATH}" stop)
+    set_tests_properties(mcp_test_app_stop PROPERTIES
+        FIXTURES_CLEANUP mcp_app_fixture)
+
+    # The actual E2E test runner
+    add_test(NAME mcp_e2e
+        COMMAND "${MCP_TESTS_PATH}")
+    set_tests_properties(mcp_e2e PROPERTIES
+        FIXTURES_REQUIRED mcp_app_fixture
+        TIMEOUT 30)
 
     # Windows errors due to sccache issues
     # see https://github.com/mozilla/sccache/pull/963/files
