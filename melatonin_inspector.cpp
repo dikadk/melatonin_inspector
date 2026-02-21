@@ -6,6 +6,7 @@
 #include <juce_core/juce_core.h>
 JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE("-Wredundant-decls")
 // NOLINTBEGIN(bugprone-suspicious-include)
+#include "melatonin/mcp_http_server.cpp"
 #include "LatestCompiledAssets/BinaryData1.cpp"
 #include "LatestCompiledAssets/BinaryData10.cpp"
 #include "LatestCompiledAssets/BinaryData11.cpp"
