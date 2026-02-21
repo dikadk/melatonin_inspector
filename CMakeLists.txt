@@ -33,11 +33,18 @@ if (MelatoninInspector_IS_TOP_LEVEL)
 
     juce_add_gui_app("${TARGET_NAME}" VERSION 1.0.0)
     target_sources("${TARGET_NAME}" PRIVATE "tests/${TARGET_NAME}.cpp")
+    target_compile_definitions("${TARGET_NAME}" PUBLIC JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
 
-    target_compile_definitions("${TARGET_NAME}" PUBLIC
-        JUCE_USE_CURL=0
-        JUCE_WEB_BROWSER=0
-    )
+    # Adding mcp-test-app
+    juce_add_gui_app("mcp-test-app" VERSION 1.0.0)
+    target_sources("mcp-test-app" PRIVATE "tests/mcp-test-app.cpp")
+    target_compile_definitions("mcp-test-app" PUBLIC JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
+
+    # Adding mcp-e2e-tests runner
+    add_executable("mcp-e2e-tests" tests/mcp-e2e-tests.cpp)
+    # macOS curl / ssl / httplib config
+    target_compile_definitions("mcp-e2e-tests" PUBLIC CPPHTTPLIB_OPENSSL_SUPPORT=0)
+
 
     # Windows errors due to sccache issues
     # see https://github.com/mozilla/sccache/pull/963/files
@@ -52,6 +59,7 @@ if (MelatoninInspector_IS_TOP_LEVEL)
     endif ()
 
     set_target_properties("${TARGET_NAME}" PROPERTIES COMPILE_WARNING_AS_ERROR ON)
+    set_target_properties("mcp-test-app" PROPERTIES COMPILE_WARNING_AS_ERROR ON)
 
 endif ()
 
@@ -65,6 +73,11 @@ add_library(Melatonin::Inspector ALIAS melatonin_inspector)
 
 if (MelatoninInspector_IS_TOP_LEVEL)
     target_link_libraries("${TARGET_NAME}" PRIVATE melatonin_inspector
+        juce::juce_recommended_config_flags
+        juce::juce_recommended_lto_flags
+        juce::juce_recommended_warning_flags)
+
+    target_link_libraries("mcp-test-app" PRIVATE melatonin_inspector
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
