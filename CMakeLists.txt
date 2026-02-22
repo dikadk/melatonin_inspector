@@ -33,12 +33,18 @@ if (MelatoninInspector_IS_TOP_LEVEL)
 
     juce_add_gui_app("${TARGET_NAME}" VERSION 1.0.0)
     target_sources("${TARGET_NAME}" PRIVATE "tests/${TARGET_NAME}.cpp")
-    target_compile_definitions("${TARGET_NAME}" PUBLIC JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
+
+    target_compile_definitions("${TARGET_NAME}" PUBLIC
+        JUCE_USE_CURL=0
+        JUCE_WEB_BROWSER=0
+    )
+
+    SET(MCP_APP "mcp-test-app")
 
     # Adding mcp-test-app
-    juce_add_gui_app("mcp-test-app" VERSION 1.0.0)
-    target_sources("mcp-test-app" PRIVATE "tests/mcp-test-app.cpp")
-    target_compile_definitions("mcp-test-app" PUBLIC JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
+    juce_add_gui_app(${MCP_APP} VERSION 1.0.0)
+    target_sources(${MCP_APP} PRIVATE "tests/mcp-test-app.cpp")
+    target_compile_definitions(${MCP_APP} PUBLIC JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
 
     # Adding mcp-e2e-tests runner
     add_executable("mcp-e2e-tests" tests/mcp-e2e-tests.cpp)
@@ -83,7 +89,7 @@ if (MelatoninInspector_IS_TOP_LEVEL)
     endif ()
 
     set_target_properties("${TARGET_NAME}" PROPERTIES COMPILE_WARNING_AS_ERROR ON)
-    set_target_properties("mcp-test-app" PROPERTIES COMPILE_WARNING_AS_ERROR ON)
+    set_target_properties(${MCP_APP} PROPERTIES COMPILE_WARNING_AS_ERROR ON)
 
 endif ()
 
@@ -101,7 +107,7 @@ if (MelatoninInspector_IS_TOP_LEVEL)
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
 
-    target_link_libraries("mcp-test-app" PRIVATE melatonin_inspector
+    target_link_libraries(${MCP_APP} PRIVATE melatonin_inspector
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
