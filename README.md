@@ -197,6 +197,33 @@ Note: you don't have to call `juce_add_module`. That's handled by our CMake.
 
 If you use Projucer, add the module manually.
  
+## AI Assistant (MCP) Integration
+
+The inspector embeds a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server internally, running on port `8080`. This allows AI assistants like Claude Desktop, Cursor, and Antigravity to interact natively with your app's component tree!
+
+**Supported Features:**
+* `get_component_tree`: Retrieve the full JUCE component hierarchy as JSON
+* `click_component`: Simulate a mouse click on any component using its `componentID`
+* `set_slider_value`: Change the value of a `juce::Slider`
+* `set_text`: Modify the text of a `juce::Label` or `juce::TextEditor`
+
+**Configuration:**
+AI assistants usually prefer `stdio` MCP communication. Since the inspector uses HTTP (POST/SSE on `http://localhost:8080/mcp`), you can configure your assistant to connect via HTTP SSE if supported.
+
+For example, in Antigravity's `mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "melatonin_inspector": {
+      "serverUrl": "http://localhost:8080/mcp"
+    }
+  }
+}
+```
+
+If your assistant *only* supports `stdio` (like Claude Desktop currently), you'll need a simple proxy script to forward stdin/stdout to the HTTP endpoint.
+
 ## Installing with Projucer
 
 If you're rolling old school, or just prefer Projucer life, you'll be happy to note that though JUCE doesn't make it easy we've bent over backwards to make sure our icons, etc are included in the module.
