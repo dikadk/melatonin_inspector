@@ -253,7 +253,7 @@ namespace melatonin
 
         static float getStringWidth (const juce::Font& font, const juce::String& text)
         {
-#if JUCE_MAJOR_VERSION == 8 && JUCE_BUILDNUMBER >= 2
+#if JUCE_MAJOR_VERSION >= 8
             return juce::GlyphArrangement::getStringWidth (font, text);
 #else
             return font.getStringWidthFloat (text);
